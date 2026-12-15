@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "e0662b1ed519e35fd21a73178e81d2d8f4288c43b705991104a852cd3c650afb",
       "source": {
-        "revision": "060b36bb78d12b97c49892cbcb241c9612717573",
+        "revision": "14b030b7f7d7ed9833ccbced2feda32b5746cd93",
         "path": "README.md",
-        "sha256": "9ff6acf54189cb48c6abeec4d50ca33426599546c5472639a45c3d2e0bb27dce",
+        "sha256": "b538638e68f6d62767050d1de3487fe2899a126bc06d453d189f34a32310ee31",
         "authors": [
           "William Zhao"
         ],
         "locator": "Section 5, printed and PDF page 21, Table 4, third pair in the first line of the Catalan row, and the conjecture sentence immediately after the table.",
-        "prior_credit": "William Zhao formulated this entry in Table 4. The paper credits Knuth for the output-avoidance criterion and cites Baril, Cerbai, Khalil and Vajnovszki and Berlow for work on stacks avoiding two classical patterns."
+        "prior_credit": "William Zhao posed the vincular pair in Table 4. Knuth supplies the classical 231 output test. Baril, Cerbai, Khalil and Vajnovszki, Theorem 2, and Berlow, Corollary 1.7, prove the classical Catalan enumeration. The source audit supplies the joint adjacent crossing implication, which identifies the two first stacks and transfers those proofs to every positive length in Zhao's question."
       },
       "reading": {
         "en": {

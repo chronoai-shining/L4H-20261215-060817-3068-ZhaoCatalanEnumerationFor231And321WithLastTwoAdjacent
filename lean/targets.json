@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e0662b1ed519e35fd21a73178e81d2d8f4288c43b705991104a852cd3c650afb",
-      "source": {
-        "revision": "14b030b7f7d7ed9833ccbced2feda32b5746cd93",
-        "path": "README.md",
-        "sha256": "b538638e68f6d62767050d1de3487fe2899a126bc06d453d189f34a32310ee31",
-        "authors": [
-          "William Zhao"
-        ],
-        "locator": "Section 5, printed and PDF page 21, Table 4, third pair in the first line of the Catalan row, and the conjecture sentence immediately after the table.",
-        "prior_credit": "William Zhao posed the vincular pair in Table 4. Knuth supplies the classical 231 output test. Baril, Cerbai, Khalil and Vajnovszki, Theorem 2, and Berlow, Corollary 1.7, prove the classical Catalan enumeration. The source audit supplies the joint adjacent crossing implication, which identifies the two first stacks and transfers those proofs to every positive length in Zhao's question."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mathrm{SC}_{2\\underline{31},\\,3\\underline{21}}$ process an input permutation from left to right through a right-greedy stack that simultaneously avoids the vincular patterns $2\\underline{31}$ and $3\\underline{21}$, read from top to bottom. It pushes the next input entry whenever the resulting stack avoids both patterns. If the push would create either pattern, it pops the top entry to the output and tries the same input entry again. Once the input is exhausted, it pops the remaining stack to the output.\n\nLet $\\operatorname{Sort}_n(\\mathrm{SC}_{2\\underline{31},\\,3\\underline{21}})$ be the set of permutations of $\\{1,\\ldots,n\\}$ whose output under this map avoids the classical pattern $231$. Equivalently, West’s stack-sorting map $s$ sends this output to the identity permutation.\n\nZhao conjectures that for every positive integer $n$,\n$$\n\\left|\\operatorname{Sort}_n(\\mathrm{SC}_{2\\underline{31},\\,3\\underline{21}})\\right|=C_n,\n\\qquad C_n=\\frac{1}{n+1}\\binom{2n}{n}.\n$$\nHere $C_n$ is the $n$th Catalan number (OEIS A000108).",
@@ -35,7 +23,43 @@
           "title": "同时规避 2-31 和 3-21 的栈排序的卡特兰计数",
           "value": "它确定了长度为 n 的排列中，有多少在通过同时受这两种相邻模式限制的栈后，可由 West 栈排序映射排成恒等排列。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The target covers all n≥1. At n=1,2 every permutation passes since there are no output triples, yielding 1 and 2. The n=0 case is outside the guard. Empty stacks and final empty input have explicit branches.",
+        "correspondence": {
+          "conclusion": "The cardinality of the filtered input set is the n-th Catalan number. The English and Chinese displays give the same assertion for all positive lengths and the same central binomial quotient.",
+          "correspondence": "An illegal push is detected by an adjacent old pair as every new occurrence starts at the prospective top. A blocked push pops and retries the same input. Emissions and final drain preserve chronological order. The test on the output uses any increasing triple, and translation by one carries the finite filter to the intended one-based sorting set. Let w be any finite stack word with distinct entries in a linear order. (1) A classical 231 or 321 witness at i<j<k has wₖ<min(wᵢ,wⱼ). (2) Put m=min(wᵢ,wⱼ) and choose the first ℓ>j with wℓ<m, which exists since k qualifies. Then ℓ−1≥j>i and wℓ₋₁≥m, using wⱼ≥m when ℓ=j+1. Thus wℓ lies below both wᵢ and wℓ₋₁. (3) The latter two entries are distinct. If wᵢ<wℓ₋₁, (wᵢ,wℓ₋₁,wℓ) realizes 2-31. If wℓ₋₁<wᵢ, it realizes 3-21. (4) A witness with adjacent last positions is also a classical witness. Hence the two joint avoidance predicates coincide on every candidate stack.",
+          "definitions": "Read the first stack from top to bottom. Both first-stage prohibitions require only the final two positions to be adjacent. For top-to-bottom entries (a,b,c), the inequalities are c<a<b and c<b<a. West’s second stage succeeds exactly when the first output avoids classical 231.",
+          "hypotheses": "Fix a positive natural length. The input is a permutation formed by listing a bijection of Fin n in increasing position order, and the first stack starts empty. Induction on moves preserves distinctness and the required avoidance invariant.",
+          "reviewer": "site-review-7w8taa5fFQeChbwU0zxPiL8ALPBj--oDDryCjJplC4k",
+          "scope": "The single Table 4 entry specified above, for every positive n. Revision 4 keeps Zhao’s arXiv:2410.17057v1 citation at p. 21 with role original-conjecture, origin William Zhao and year 2024, and keeps A000108 as the sequence reference. Administrative references [2] and [3] (zero-based) have role prior-solution, the fixed PDF page links, and English and Chinese locators that specify the classical statements and the transfer. The original form is conjecture and the original registration kind is open-question.",
+          "source_statement": "William Zhao, Stack-sorting with stacks avoiding vincular patterns, arXiv:2410.17057v1 (19 October 2024), §5, printed and PDF p. 21, Table 4, Catalan Cₙ / A000108 row, first line, third pair (2-31, 3-21), followed by “We leave the proof of these results tabulated in Table 4 as conjectures.” The underlines in the PDF span 31 and 21 respectively."
+        },
+        "dependencies": "Zhao §1, §2.1 and §3 supply the machine, occurrences and Knuth criterion, and §5 fixes the Table 4 entry. Baril et al., arXiv:2004.01812v2, §2 Proposition 1 and §4 Theorem 2, and Berlow, arXiv:2008.01164v2, Definition 1.6, Theorem 1.5 and Corollary 1.7, supply the classical results. The bridge uses only strict linear order and finite state induction. Lean uses list and finite permutation operations and Mathlib’s Catalan sequence.",
+        "domains": "Finite permutations of Fin n in Lean and of {1,…,n} in the paper. The map adding one to each output value of the bijection preserves orders and induces a bijection of successful inputs. All working words have distinct entries.",
+        "evidence": {
+          "audit_sha256": "7a1572399dd0c843ef5d149a5c1699ad3020f54f8cc8aeb465d59d33d168d0ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "603f9e7b21e089209f20f8abb1dedd6cb3c6fe59f730a60325dc8478e0f481ad"
+        },
+        "nonvacuity": "For each n≥1 the decreasing input gives an increasing first-stack output. At n=3 the increasing input fails because its output is 231.",
+        "preparer": "site-publication-14b030b7f7d7ed9833ccbced2feda32b5746cd93",
+        "reviewer": "site-review-7w8taa5fFQeChbwU0zxPiL8ALPBj--oDDryCjJplC4k",
+        "source_sha256": "b538638e68f6d62767050d1de3487fe2899a126bc06d453d189f34a32310ee31",
+        "target_digest": "e0662b1ed519e35fd21a73178e81d2d8f4288c43b705991104a852cd3c650afb"
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, printed and PDF page 21, Table 4, third pair in the first line of the Catalan row, and the conjecture sentence immediately after the table.",
+        "path": "README.md",
+        "prior_credit": "William Zhao posed the vincular pair in Table 4. Knuth supplies the classical 231 output test. Baril, Cerbai, Khalil and Vajnovszki, Theorem 2, and Berlow, Corollary 1.7, prove the classical Catalan enumeration. The source audit supplies the joint adjacent crossing implication, which identifies the two first stacks and transfers those proofs to every positive length in Zhao's question.",
+        "revision": "14b030b7f7d7ed9833ccbced2feda32b5746cd93",
+        "sha256": "b538638e68f6d62767050d1de3487fe2899a126bc06d453d189f34a32310ee31"
+      },
+      "state": "ready",
+      "target_digest": "e0662b1ed519e35fd21a73178e81d2d8f4288c43b705991104a852cd3c650afb"
     }
   }
 }
